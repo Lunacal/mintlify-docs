@@ -1,0 +1,59 @@
+---
+title: "Mailchimp"
+description: "Add everyone who books with you to a Mailchimp audience, with their first and last name."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal adds the attendee to a Mailchimp audience, with their **email, first name, and last name**. If they're already in the audience, their details are updated instead.
+
+**Action:** Add a subscriber
+
+## Use cases
+
+- **Grow your list:** everyone who books a free consultation joins your newsletter audience.
+- **Webinar or workshop follow-up:** add attendees to an audience, then send your Mailchimp campaign.
+- **Nurture after the call:** with **After the event ends**, add attendees to an audience that has a Mailchimp automation.
+
+<Warning>
+  Only add people as **Subscribed** if you're allowed to email them, for example because your booking form has a consent question. Otherwise, choose **Pending confirmation** so Mailchimp sends them an opt-in email first.
+</Warning>
+
+## Before you start
+
+You need the **Audience ID**. In Mailchimp go to **Audience → Manage Audience → Settings** and copy the **Audience ID** (for example `a1b2c3d4e5`).
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Mailchimp">
+    Find **Mailchimp** in the app list, click **Connect**, and log in.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Audience ID** | Yes | From Audience settings |
+    | **Email** | Yes | Pre-filled with `{ATTENDEE_EMAIL}`. Only one email address is kept. |
+    | **First name** | No | Pre-filled with `{ATTENDEE_FIRST_NAME}` |
+    | **Last name** | No | Pre-filled with `{ATTENDEE_LAST_NAME}` |
+    | **Status when booked** | Yes | **Subscribed** (default) or **Pending confirmation** |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked · **Audience:** Newsletter
+
+Priya Shah books a call, and `priya@acme.com` is added to *Newsletter* with first name "Priya" and last name "Shah".
+
+## Cancellations and reschedules
+
+- **Canceled:** the same person is **unsubscribed** from the audience. No duplicate is added.
+- **Rescheduled:** no change.

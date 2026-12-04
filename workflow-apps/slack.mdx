@@ -1,0 +1,64 @@
+---
+title: "Slack"
+description: "Post a message to a Slack channel when a meeting is booked, rescheduled, canceled, or about to start."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal posts a message to a Slack channel you choose. By default it includes the meeting name, the attendee's name and email, the time, and the meeting link.
+
+**Action:** Send a message
+
+## Use cases
+
+- **Sales team alerts:** post each new demo booking in `#sales`, so the team knows right away who's coming.
+- **Pre-call heads-up:** with **Before the event starts** set to 15 minutes, post "Call with Priya starting soon" to the host's channel.
+- **Cancellation notices:** with **If the event is canceled**, tell `#support` that a slot has opened up.
+- **Team visibility:** for round-robin team events, post every booking in a shared channel so everyone sees who got which meeting.
+
+## Before you start
+
+- You need permission to add apps to your Slack workspace.
+- For a **private** channel, invite the Lunacal app to the channel after connecting. In the channel, type `/invite` and choose the app.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Slack">
+    Find **Slack** in the app list and click **Connect**. Pick your workspace and click **Allow**.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Channel** | Yes | The channel name without `#` (for example `sales`), or the channel ID |
+    | **Message** | Yes | Already filled in with the meeting, attendee, time, and link. Edit it as you like. |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked · **Channel:** `sales`
+
+```text
+🎉 New demo booked: {EVENT_NAME}
+Attendee: {ATTENDEE_NAME} ({ATTENDEE_EMAIL})
+Time: {EVENT_TIME}
+Notes: {ADDITIONAL_NOTES}
+Join: {MEETING_LINK}
+```
+
+## Cancellations and reschedules
+
+Slack messages aren't edited after they're sent. To announce changes, add separate workflows with the **If the event is canceled** or **If the event is rescheduled** trigger, each with its own Slack message.
+
+## Tips
+
+- If nothing shows up, check the channel name spelling and, for private channels, that the app was invited.
+- `{EVENT_TIME}` is in UTC format (for example `2026-12-10T15:00:00Z`).

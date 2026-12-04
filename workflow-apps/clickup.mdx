@@ -1,0 +1,56 @@
+---
+title: "ClickUp"
+description: "Create a ClickUp task for every booking, with the start date, due date, and time estimate taken from the meeting."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal creates a task in a ClickUp list for each booking. The task's **start date**, **due date**, and **time estimate** come from the meeting, and the attendee, email, and meeting link are added to it.
+
+**Action:** Create a task
+
+## Use cases
+
+- **Client onboarding:** each kickoff call becomes a task in your "Onboarding" list, assigned to your process.
+- **Prep work:** sales or consulting teams get a task on the day of each call to prepare for it.
+- **Follow-ups:** with **After the event ends**, create a "Send proposal to {ATTENDEE_NAME}" task.
+- **No-show handling:** with **When an attendee is marked as no-show**, create a "Re-engage" task.
+
+## Before you start
+
+You need the **List ID** of the ClickUp list the tasks should go into. Open the list in ClickUp and copy its link from the address bar. The List ID is the number after `/li/`. For example, in `https://app.clickup.com/9012345/v/li/901234567890` the List ID is `901234567890`.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect ClickUp">
+    Find **ClickUp** in the app list and click **Connect**. Choose your workspace and approve access.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **List ID** | Yes | The number after `/li/` in the list's link |
+    | **Task name** | Yes | Pre-filled with `{EVENT_NAME} — {ATTENDEE_NAME}` |
+    | **Description** | No | Pre-filled with the attendee, email, meeting time, and link |
+
+    You don't have to enter dates. Start, due time, and length are taken from the meeting.
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked · **List:** Client Onboarding
+
+The task is created as **"Kickoff Call — Priya Shah"**. It starts and is due at the meeting time, with a 30-minute estimate and the Zoom link in the description.
+
+## Cancellations and reschedules
+
+- **Canceled:** the same task is renamed so it starts with **Cancelled:**. No second task is created.
+- **Rescheduled:** the task's start, due date, and estimate move to the new time.

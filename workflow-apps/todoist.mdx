@@ -1,0 +1,53 @@
+---
+title: "Todoist"
+description: "Add a Todoist task for every booking, due at the meeting start and as long as the meeting."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal adds a task to Todoist for each booking. The task is **due at the meeting start** and its **duration matches the meeting**, so your meetings appear in your to-do list.
+
+**Action:** Create a task
+
+## Use cases
+
+- **Solo consultants and coaches:** see every client call in your daily Todoist list.
+- **Prep reminders:** create a "Prepare for {ATTENDEE_NAME}" task with a **Before the event starts** trigger.
+- **Follow-up tasks:** with **After the event ends**, add "Send notes to {ATTENDEE_NAME}".
+
+## Before you start
+
+The **Project ID** is optional. Leave it blank to use your **Inbox**. To use another project, open it in Todoist in a web browser and copy the link. The Project ID is the part after the last hyphen. For example, in `https://app.todoist.com/app/project/clients-6Jf8VQXxpwv9` it's `6Jf8VQXxpwv9`.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Todoist">
+    Find **Todoist** in the app list, click **Connect**, and approve access.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Task name** | Yes | Pre-filled with `{EVENT_NAME} — {ATTENDEE_NAME}` |
+    | **Description** | No | Pre-filled with the attendee, time, and meeting link |
+    | **Project ID** | No | Leave blank for the Inbox |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked
+
+A task called **"Strategy Session — Alex Kim"** appears in your Inbox. It's due Thursday at 3:00 PM for 45 minutes, and the meeting link is in the description.
+
+## Cancellations and reschedules
+
+- **Canceled:** the task is marked complete.
+- **Rescheduled:** the due time and duration move to the new meeting time.

@@ -1,0 +1,274 @@
+---
+title: "External Apps in Workflows"
+sidebarTitle: "Overview"
+description: "Connect apps like Slack, Notion, ClickUp, Mailchimp, and Zendesk to your Workflows so Lunacal can post messages, create tasks, and add contacts every time a meeting is booked, rescheduled, or canceled."
+mode: "wide"
+---
+
+## What are external apps?
+
+[Workflows](/sms-and-email-workflows) already let you send emails, SMS, and AI calls when something happens to a booking. **External apps** add a new kind of step, **Run a connected app action**. With it, a booking can also update the other tools your business runs on.
+
+Some examples of what you can do:
+
+- A new booking posts a message in your team's **Slack** channel.
+- A booking creates a task in **ClickUp**, **Todoist**, or **Jira**, with the due date set to the meeting.
+- A booking adds the attendee to a **Mailchimp** audience or a **Kit** newsletter.
+- A booking creates a **Notion** page you can use for meeting notes.
+- A booking opens a **Zendesk** ticket for your support team.
+
+You don't need Zapier, webhooks, or any code. You connect the app once, choose what it should do, and Lunacal runs that action for each booking.
+
+<Note>
+  External apps work in both **personal workflows** (your own event types) and **team workflows** (your team's event types).
+</Note>
+
+---
+
+## Why use them?
+
+- **No copy-paste after each booking.** The attendee's name, email, meeting time, and meeting link are sent to the app for you.
+- **Your team sees new meetings where they already work.** For example, sales sees bookings in Slack and support sees them in Zendesk.
+- **The records follow the booking.** For the suggested apps, a cancellation closes, archives, or unsubscribes the record Lunacal created, and a reschedule moves its dates (see [Cancellations and reschedules](#cancellations-and-reschedules)).
+- **It keeps working when you're away.** Reminders, follow-ups, and no-show actions run on their schedule.
+
+---
+
+## Who can use it
+
+| | |
+|---|---|
+| **Plan** | Available on **AppSumo Tier 4 and above**, and for agency client accounts whose agency includes it. If you don't see **Run a connected app action** in the action list, your plan doesn't include it yet. |
+| **Personal workflows** | You connect your own app accounts. They can only be used in your personal workflows. |
+| **Team workflows** | Only **team admins and owners** can connect or disconnect apps for a team. Team connections can only be used in that team's workflows. Members can see which apps are connected. |
+
+<Info>
+  Personal and team connections are kept separate. An app you connected personally won't appear in a team workflow. Ask a team admin to connect it for the team.
+</Info>
+
+---
+
+## Supported apps
+
+Lunacal shows a large, searchable list of apps in these categories: team chat, CRM, customer support, email marketing, project and task management, notes and docs, forms, e-signature, invoicing, HR, and more. The **suggested apps** below appear at the top of the list. Each has a ready-made action with fields already filled in and a step-by-step guide.
+
+<CardGroup cols={3}>
+  <Card title="Slack" icon="slack" href="/workflow-apps/slack">Post a message to a channel</Card>
+  <Card title="Discord" icon="discord" href="/workflow-apps/discord">Post a message to a channel</Card>
+  <Card title="ClickUp" icon="list-check" href="/workflow-apps/clickup">Create a task</Card>
+  <Card title="Todoist" icon="square-check" href="/workflow-apps/todoist">Create a task</Card>
+  <Card title="Jira" icon="jira" href="/workflow-apps/jira">Create an issue</Card>
+  <Card title="Notion" icon="book" href="/workflow-apps/notion">Create a page</Card>
+  <Card title="Mailchimp" icon="envelope" href="/workflow-apps/mailchimp">Add a subscriber</Card>
+  <Card title="Kit" icon="paper-plane" href="/workflow-apps/kit">Add a subscriber</Card>
+  <Card title="Zendesk" icon="headset" href="/workflow-apps/zendesk">Create a ticket</Card>
+</CardGroup>
+
+Any other app in the list works too. Its actions are loaded straight from the app. See [Other apps](/workflow-apps/other-apps).
+
+<Note>
+  Some apps aren't in this list because Lunacal already has a dedicated integration for them, for example Google Calendar, Outlook, Zoom, Google Meet, Microsoft Teams, HubSpot, Salesforce, Pipedrive, Stripe, PayPal, and WhatsApp. Set those up from [Integrations](/integration) instead.
+</Note>
+
+---
+
+## How to set it up
+
+<Steps>
+  <Step title="Open or create a workflow">
+    Go to the [Workflows](https://app.lunacal.ai/new-settings?tabName=workflows) tab and click **Create New Workflow**. To use a team's apps, pick that team from the dropdown. Give the workflow a name and choose the event types it applies to. If you haven't built a workflow before, start with [SMS & Email Workflows](/sms-and-email-workflows).
+  </Step>
+  <Step title="Choose a trigger">
+    Pick when the workflow should run, for example **When an event is booked** or **Before the event starts**. See [Triggers and timing](#triggers-and-timing) below.
+  </Step>
+  <Step title="Add the action 'Run a connected app action'">
+    Under **Do this**, open the action dropdown and pick **Run a connected app action**. A **Configure action** window opens. Email-only settings such as the sender, subject, and template are hidden for this step.
+  </Step>
+  <Step title="Connect the app">
+    Under **App**, search for the app and click **Connect**. A small window opens where you sign in to that app and approve access. When it says **"Connected. You can close this window."**, close it. You'll see the toast **"<App> connected"**, and the app is selected for the step.
+
+    <Tip>If your browser blocks pop-ups, the sign-in happens in the same tab and brings you back to your workflow when it's done.</Tip>
+  </Step>
+  <Step title="Pick an action">
+    Under **Action**, choose what the app should do, for example **Send a message** or **Create a task**. For the suggested apps, the action is already picked for you.
+  </Step>
+  <Step title="Fill in the fields">
+    Required fields are marked with **\***. Use the **Variable** button to insert booking details, such as the attendee's name or the meeting link. Each field shows a hint, for example where to find a Slack channel name or a ClickUp List ID.
+  </Step>
+  <Step title="Save">
+    Click **Save** in the window, then save the workflow. From now on, every new booking on the selected event types runs this step.
+  </Step>
+</Steps>
+
+<Warning>
+  Workflow steps apply to **new bookings only**. Meetings booked before you added or changed the step aren't sent to the app.
+</Warning>
+
+---
+
+## Inserting booking details (variables)
+
+Click **Variable** next to a field to insert a placeholder. When the action runs, Lunacal replaces it with that booking's details.
+
+| Variable | What it becomes |
+|---|---|
+| `{EVENT_NAME}` | The booking title, for example "30 Min Meeting between Alex and Sam" |
+| `{ATTENDEE_NAME}` | The attendee's full name. In the menu it's listed as **Attendee**. |
+| `{ATTENDEE_FIRST_NAME}` | The attendee's first name |
+| `{ATTENDEE_LAST_NAME}` | The attendee's last name |
+| `{ATTENDEE_EMAIL}` | The attendee's email |
+| `{ORGANIZER_NAME}` | The host's name |
+| `{ORGANIZER_EMAIL}` | The host's email |
+| `{EVENT_TIME}` | Meeting start time |
+| `{EVENT_END_TIME}` | Meeting end time |
+| `{LOCATION}` | The meeting location |
+| `{MEETING_LINK}` | The video-call link. If there isn't one, it's the location link or the booking page link. |
+| `{ADDITIONAL_NOTES}` | Notes the attendee added when booking |
+
+<Note>
+  - `{EVENT_TIME}` and `{EVENT_END_TIME}` are written in a standard UTC format, for example `2026-12-04T15:00:00Z`. Task apps such as ClickUp, Todoist, and Jira also get proper due dates in their date fields, so you don't need to type dates there.
+  - If a booking has several attendees, the variables use the **first** attendee.
+  - On **email** fields, the Variable menu only offers attendee or organizer email, and the field keeps a single email address.
+</Note>
+
+**Example:** this Slack message
+
+```text
+New booking: {EVENT_NAME}
+Who: {ATTENDEE_NAME} ({ATTENDEE_EMAIL})
+When: {EVENT_TIME}
+Join: {MEETING_LINK}
+```
+
+is posted as:
+
+```text
+New booking: Discovery Call between Jordan and Priya
+Who: Priya Shah (priya@acme.com)
+When: 2026-12-10T15:00:00Z
+Join: https://meet.google.com/abc-defg-hij
+```
+
+---
+
+## Triggers and timing
+
+External app actions work with every workflow trigger.
+
+| Trigger | When the app action runs | Good for |
+|---|---|---|
+| **When an event is booked** | Right away. If the booking needs your approval, it runs when you confirm it. For recurring bookings, it runs for the first meeting only. | Slack alert, create a task, add to a mailing list, open a ticket |
+| **If the event is rescheduled** | Right away | Post "meeting moved" in Slack |
+| **If the event is canceled** | Right away | Post "meeting canceled" in Slack or Discord |
+| **Before the event starts** | A set time before the start (for example 1 hour) | Remind your team in Slack before the call |
+| **When the event starts** | At the start time | Ping the channel that the call is starting |
+| **After the event ends** | A set time after the end | Create a follow-up task, add the attendee to a nurture list |
+| **When an attendee is marked as no-show** | Right away | Create a "reach out again" task |
+| **When payment is initiated / successful** | Right away | Notify finance, create an onboarding task |
+
+<Info>
+  Timed triggers (before, at start, after) are queued and usually run within a few minutes of the chosen time. If a booking is made after that time has already passed, for example a meeting booked 30 minutes ahead with a "1 hour before" step, that step is skipped for the booking.
+</Info>
+
+---
+
+## Cancellations and reschedules
+
+For the suggested apps that create a record (a task, page, issue, ticket, or subscriber), Lunacal remembers which record belongs to which booking. When the booking changes, it updates **that same record** instead of creating a new one. This happens automatically, even if you don't have a separate "canceled" or "rescheduled" workflow.
+
+| App | When canceled | When rescheduled |
+|---|---|---|
+| ClickUp | Task renamed to start with **Cancelled:** | Start, due date, and time estimate moved |
+| Todoist | Task completed | Due time and duration moved |
+| Notion | Page archived | No change |
+| Zendesk | Ticket marked **Solved**, with a private note | Private note with the new time |
+| Mailchimp | Person unsubscribed from the audience | No change |
+| Jira | Issue stays open (close steps differ per project) | No change |
+| Kit | No change (Kit has no inactive status this action can set) | No change |
+
+Message apps such as Slack and Discord send a **new message** for each trigger. To announce cancellations in Slack, add a second workflow with the **If the event is canceled** trigger.
+
+Pending timed steps (for example "1 hour before") are removed automatically when a booking is canceled or rescheduled. The rescheduled booking gets new ones.
+
+---
+
+## How it works behind the scenes
+
+Lunacal connects to these apps through **Composio**, a secure integration platform that supports hundreds of apps.
+
+1. **Connecting.** When you click **Connect**, you sign in to the app on a secure page hosted by Composio and approve access there. **Lunacal never sees or stores your app password or access tokens.** We only keep a reference to the connection.
+2. **Saving the step.** The workflow step stores the app, the action, your field values, and the action's version. Pinning the version means a later change to the app's action doesn't break your step.
+3. **Running.** When a booking matches your trigger, Lunacal fills in the variables and asks Composio to run the action with your connected account. Immediate triggers run as the booking happens. Timed triggers are queued and run at the scheduled time.
+4. **Never twice.** Each step runs at most once per booking and trigger, even if a request is retried.
+5. **Bookings always come first.** If an app is down or returns an error, the booking still goes through normally. Only the app step is affected.
+
+Disconnecting an app removes the connection in Lunacal and asks the app to revoke our access.
+
+---
+
+## Managing connections
+
+- **Disconnect:** open any **Run a connected app action** step, find the app in the list, and click **Disconnect**.
+- **Reconnect:** click **Connect** again. Then open each workflow that uses the app and **save it**, so its steps use the new connection.
+- **Not connected warning:** if a step shows **"Not connected. This step won't run until you connect it."**, the connection was removed or expired. Click **Connect** to fix it.
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I don't see 'Run a connected app action'">
+    Your plan doesn't include external apps. They're available on AppSumo Tier 4 and above. Saving or connecting on another plan shows "Connected app actions are only available on AppSumo Tier 4 and above".
+  </Accordion>
+  <Accordion title="The step didn't run">
+    Check these:
+    - The app shows **✓ Connected** in the step.
+    - An **Action** is selected. A step without an action is skipped.
+    - In a team workflow, the app is connected **for the team** by an admin or owner.
+    - The booking was made **after** you saved the workflow and is on one of the selected event types.
+    - For "Before the event starts" steps, the booking wasn't made after the reminder time had already passed.
+    - If you reconnected the app, open the workflow and save it again.
+  </Accordion>
+  <Accordion title="The step ran but nothing appeared in the app">
+    Usually a field value is wrong in the app. Common causes:
+    - **Slack:** the channel name is wrong, or the Lunacal app isn't a member of a private channel.
+    - **Notion:** the parent page isn't shared with the connection.
+    - **ClickUp, Mailchimp, Todoist, Jira:** the List ID, Audience ID, Project ID, or project key is wrong.
+
+    Each field's hint shows where to find the right value.
+  </Accordion>
+  <Accordion title="'This app can't be connected automatically yet'">
+    That app needs a sign-in setup Lunacal doesn't support yet. Try a similar app, or contact support and tell us which app you need.
+  </Accordion>
+  <Accordion title="'Couldn't connect the app. Close this window and try again.'">
+    The sign-in was canceled or the app refused it. Close the window and click **Connect** again. Make sure you approve all the permissions the app asks for.
+  </Accordion>
+  <Accordion title="'Only team admins and owners can manage this team's connected apps'">
+    Only team admins and owners can connect or disconnect team apps. Ask one of them to connect it.
+  </Accordion>
+  <Accordion title="'This app has no actions a workflow can run'">
+    That app has no actions that write data with simple fields, which is what workflows need. Pick another app.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do I need a Composio account?">
+    No. Lunacal handles that for you. You only sign in to the app you want to connect.
+  </Accordion>
+  <Accordion title="Can I add more than one app to the same workflow?">
+    Yes. Add several **Run a connected app action** steps, for example one for Slack and one for ClickUp. You can also mix them with email and SMS steps.
+  </Accordion>
+  <Accordion title="Can I connect two accounts of the same app, such as two Slack workspaces?">
+    Each personal account or team has one active connection per app. To use a different workspace, connect it from a different team.
+  </Accordion>
+  <Accordion title="Is there an extra cost per action?">
+    No. External app actions don't use SMS or AI-call credits.
+  </Accordion>
+  <Accordion title="Can I test a step before a real booking?">
+    There's no test button yet. Book a test meeting on the event type yourself, then cancel it to check the cancellation behavior too.
+  </Accordion>
+</AccordionGroup>
