@@ -1,0 +1,88 @@
+---
+title: "Require Booker Email Verification"
+sidebarTitle: "Email Verification"
+description: "Make people confirm their email address with a one-time code before their booking goes through, so you get real contacts and fewer fake or mistyped bookings."
+mode: "wide"
+---
+
+## What is booker email verification?
+
+When **Requires booker email verification** is turned on for an event type, the person booking must prove they own the email address they entered. Before the booking is created, LunaCal emails them a **6-digit code**, and they type it in to finish booking.
+
+The booking is only created after the email is verified, so every booking on that event has a real, reachable email address.
+
+## Why use it?
+
+- **Stop fake and spam bookings.** Bots and people using made-up addresses can't complete a booking.
+- **No more mistyped emails.** If someone types `jhon@gmial.com`, they never get the code, notice the typo, and fix it. Confirmations, reminders, and meeting links reach the right inbox.
+- **Make your other limits stronger.** [Max Bookings per Attendee](/event-types/limits#limit-bookings-per-attendee) counts bookings by email. With verification on, people can't get around the limit with fake addresses.
+- **Cleaner CRM and mailing lists.** Contacts sent to your integrations and workflows are verified.
+
+## Good use cases
+
+| Use case | Why verification helps |
+| --- | --- |
+| Free consultations or trial sessions | Stops people from booking several free slots with fake emails |
+| High-value sales demos | Your sales team only spends time on real, reachable leads |
+| Paid or limited-seat events | Tickets and confirmations reach the right person |
+| Public booking links shared widely | Cuts spam and bot bookings |
+
+## How to turn it on
+
+<Steps>
+  <Step title="Open the event type">
+    Go to [Event Types](https://app.lunacal.ai/event-types) and open the event you want to protect.
+  </Step>
+  <Step title="Go to the Advanced tab">
+    Click the **Advanced** tab.
+  </Step>
+  <Step title="Turn on the setting">
+    Turn on **Requires booker email verification** ("Ensure the booker's email is verified before scheduling").
+  </Step>
+  <Step title="Save">
+    Click **Save**. From now on, new bookings on this event need a verified email.
+  </Step>
+</Steps>
+
+## What the booker sees
+
+1. They pick a time and fill in the booking form as usual.
+2. Instead of **Confirm**, the button at the bottom says **Verify email**.
+3. They click it, and a window titled **Verify your email** opens, saying *"Enter the 6-digit code sent to …"*.
+4. They open their inbox, copy the 6-digit code, enter it, and click **Submit**.
+5. Once the code is accepted, the booking is created and they get the normal confirmation.
+
+If the email doesn't arrive, the booker can check their spam folder, or close the window and click **Verify email** again to get a new code.
+
+<Tip>
+  A booker only verifies an email once per visit. If they change the email address in the form, they need to verify the new one.
+</Tip>
+
+## Example
+
+You offer a free 20-minute **Discovery Call** and notice several bookings from addresses like `test@test.com` that never show up.
+
+1. Turn on **Requires booker email verification** for *Discovery Call*.
+2. Also set [Max Bookings per Attendee](/event-types/limits#limit-bookings-per-attendee) to **1 per year**.
+
+Now each real person can book one discovery call, and fake addresses can't book at all.
+
+## Things to know
+
+- The setting is **per event type**. Turn it on only for the events that need it.
+- It adds one short step for the booker, so you may see slightly fewer bookings from people who don't finish. Use it on events where booking quality matters more than volume.
+- Existing bookings aren't affected. Verification applies to new bookings.
+
+## Frequently asked questions
+
+### Does the booker need a LunaCal account?
+
+No. They only need access to the email inbox they entered.
+
+### What if the booker never receives the code?
+
+Ask them to check their spam or promotions folder and make sure the email address is spelled correctly. To get a new code, they close the verification window and click **Verify email** again.
+
+### Does this work for team events?
+
+Yes. You can turn it on for any event type in its **Advanced** tab, including team events.

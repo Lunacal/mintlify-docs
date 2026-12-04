@@ -16,6 +16,7 @@
           "event-types/event-setup",
           "event-types/limits",
           "event-types/booking-questions",
+          "event-types/booker-email-verification",
           "event-types/meeting-duration",
           "event-types/group-bookings",
           "event-types/package-booking",

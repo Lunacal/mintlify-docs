@@ -1,6 +1,6 @@
 ---
 title: "Booking Limits and Meeting Buffer Time"
-description: "Adjust preparation and follow-up time, cap bookings per person, and control when new appointments can be scheduled in LunaCal."
+description: "Adjust preparation and follow-up time, cap bookings per event and per person, control when new appointments can be scheduled, and make your calendar look busier in LunaCal."
 mode: "wide"
 sidebarTitle: "Limits and Buffer"
 ---
@@ -19,8 +19,10 @@ In LunaCal’s appointment booking software, configure these controls under **Ev
 | --- | --- |
 | Meeting buffer time before or after appointments | Buffer Before / Buffer After |
 | Minimum booking notice to prevent last-minute bookings | Advance Notice |
-| Booking frequency per person | Max Bookings per Event |
+| Total bookings for the event in a day, week, month, or year | Max Bookings per Event |
+| How often the same person can book | Max Bookings per Attendee |
 | How far ahead attendees can book | Advance Booking Limit |
+| How busy your booking page looks | Look Busy |
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/LqVo6BDyhl0?si=fV-Uha0FC_UMiSfQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -80,15 +82,41 @@ Under **Advance Notice**, set the minimum booking notice: the lead time required
   ![Set the minimum advance notice for bookings](/images/limits_and_buffer/5.webp)
 </Frame>
 
-### Limit bookings per person
+### Limit total bookings for the event
 
-Use **Max Bookings per Event** to control how often the same person can book this event within a day, week, month, or year. You can add up to **four** limit rules for an event.
+Use **Max Bookings per Event** to cap how many times this event can be booked in total within a day, week, month, or year, no matter who books. You can add up to **four** limit rules, one for each period.
 
-**Example:** For coaching, limit each person to two sessions per week to manage booking frequency.
+**Example:** For a free consultation, allow at most 3 bookings per day so the rest of your day stays open.
 
 <Frame>
-  ![Set booking frequency limits per person](/images/limits_and_buffer/6.webp)
+  ![Set the maximum bookings for the event](/images/limits_and_buffer/6.webp)
 </Frame>
+
+### Limit bookings per attendee
+
+Use **Max Bookings per Attendee** to limit how many times **the same email address** can book this event in a period.
+
+1. Turn on **Max Bookings per Attendee**. It starts at **1 booking per day**.
+2. Change the number, or pick another period: **day**, **week**, **month**, or **year**.
+3. To combine rules, click **Add Limit**, for example 1 per day *and* 4 per month. You can add one rule for each period.
+
+**How it works:**
+
+- Bookings are counted by the attendee's email address, for this event only. Bookings of your other events don't count.
+- Only confirmed upcoming and past bookings count. Canceled bookings don't.
+- Periods are calendar periods (calendar day, week, month, or year) in the event's availability time zone, not rolling windows.
+- Rescheduling an existing booking is always allowed. The booking being moved isn't counted against the limit.
+- When someone has reached the limit, they see *"You have reached the maximum number of bookings allowed for this event."* and the booking isn't created.
+
+**Examples:**
+
+- **Free trial or discovery call:** 1 booking per year, so each person can only claim it once.
+- **Coaching:** 2 sessions per week per client, so no one fills your whole calendar.
+- **Office hours or support:** 1 booking per day, so everyone gets a fair chance.
+
+<Tip>
+  **Max Bookings per Event** limits the event as a whole. **Max Bookings per Attendee** limits each person. You can use both together.
+</Tip>
 
 ### Set how far ahead people can book
 
@@ -103,6 +131,37 @@ Changes to **Advance Booking Limit** and **Advance Notice** apply to new booking
 <Frame>
   ![Set the advance booking window](/images/limits_and_buffer/7.webp)
 </Frame>
+
+### Make your calendar look busy
+
+**Look Busy** hides some of your open time slots from the booking page, so your schedule looks more in demand. Your real availability doesn't change. Hidden slots just aren't offered to visitors.
+
+1. Turn on **Look Busy**.
+2. Choose how busy you want to look:
+
+| Option | Slots hidden |
+| --- | --- |
+| **Kinda Busy** | Around 1 in 10 (10%) |
+| **Pretty Busy** | Around 1 in 5 (20%) |
+| **Slammed** | Around 1 in 3 (33%) |
+| **Custom** | Any percentage from 1% to 100% |
+
+**How it works:**
+
+- **The same slots stay hidden.** The page doesn't reshuffle on every refresh, so it looks like a real, booked calendar.
+- **At least one slot stays visible on each day** that has availability, even at 100%. A day never looks fully closed because of Look Busy.
+- **You still see every slot.** When you're signed in and open your own booking page, nothing is hidden, so you can check your real availability. Use a private or incognito window to see what visitors see.
+- It works alongside your other limits. Slots are hidden after availability, buffers, and booking limits are applied.
+
+**Examples:**
+
+- **New consultant:** use **Kinda Busy** so a mostly empty calendar doesn't put people off.
+- **Premium coaching:** use **Slammed** so your time looks scarce and clients book sooner.
+- **Fine-tuning:** use **Custom** with 15% for a look in between.
+
+<Note>
+  For team **managed events**, admins can choose in the event's **Permissions** whether members can change Look Busy for themselves.
+</Note>
 
 ### Save your settings
 
@@ -123,7 +182,8 @@ Click **Save** to apply your booking limits and buffers.
 
 - **Buffers:** 10 minutes before and 15 minutes after meetings.
 - **Advance notice:** 2 hours.
-- **Booking frequency:** One booking per day per person for longer sessions; no frequency limit for quick 15-minute chats.
+- **Booking frequency:** One booking per day per attendee for longer sessions; no frequency limit for quick 15-minute chats.
+- **Look Busy:** Kinda Busy (10%) if your calendar is mostly empty.
 - **Advance booking window:** 30 days.
 
 ## Why use LunaCal for booking limits and buffers?
@@ -131,7 +191,8 @@ Click **Save** to apply your booking limits and buffers.
 LunaCal’s scheduling tool gives each event separate controls for preparation time, repeat bookings, and the booking window:
 
 - **Allow different preparation and follow-up times.** Set before- and after-meeting buffers independently, so a short preparation period does not have to match a longer follow-up period.
-- **Control repeat bookings by each attendee.** Per-person limits let you set a booking frequency for individual clients, useful for coaching sessions or other appointments that need a repeat-booking cap.
+- **Control repeat bookings by each attendee.** **Max Bookings per Attendee** sets a booking frequency for each client's email, useful for free trials, coaching sessions, or other appointments that need a repeat-booking cap.
+- **Look in demand without blocking real time.** **Look Busy** hides a share of open slots from visitors while your actual availability stays the same.
 - **Change future booking rules without moving existing appointments.** Updates to advance notice and the booking window affect new bookings while leaving confirmed appointments unchanged.
 
 ## Frequently asked questions
@@ -150,7 +211,19 @@ Set **Advance Notice** in LunaCal to require a minimum amount of time between ma
 
 ### How do I limit how often a client can book?
 
-Use **Max Bookings per Event** in LunaCal to cap how often each person can book an event per day, week, month, or year. You can add up to four limit rules for an event.
+Use **Max Bookings per Attendee** in LunaCal to cap how many times the same email address can book an event per day, week, month, or year. To cap the total number of bookings for the event, regardless of who books, use **Max Bookings per Event**.
+
+### Can a client reschedule if they've reached their booking limit?
+
+Yes. Rescheduling an existing booking is always allowed, because the booking being moved isn't counted.
+
+### How do I make my calendar look busier?
+
+Turn on **Look Busy** in **Booking Limits** and choose Kinda Busy, Pretty Busy, Slammed, or a custom percentage. Some open slots are hidden from visitors, but your real availability doesn't change.
+
+### Why can I see all my slots when Look Busy is on?
+
+Look Busy doesn't apply to you when you're signed in and view your own booking page. Open the page in a private or incognito window to see what visitors see.
 
 ### How do I control how far in advance people can book?
 
