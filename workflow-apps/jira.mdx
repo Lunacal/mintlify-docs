@@ -1,0 +1,54 @@
+---
+title: "Jira"
+description: "Create a Jira issue for each booking, due on the day of the meeting."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal creates an issue in a Jira project for each booking. The **due date is the meeting day**, and the description includes the attendee, time, and meeting link.
+
+**Action:** Create an issue
+
+## Use cases
+
+- **Customer escalations:** a booked "Technical support call" creates an issue in your support project.
+- **Implementation calls:** product or solutions teams track each customer session as a task.
+- **Bug-report sessions:** QA calls with customers become issues your engineers can pick up.
+
+## Before you start
+
+You need the **project key**. It's the short code at the start of issue keys. For example, in `SUP-123` the key is `SUP`.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Jira">
+    Find **Jira** in the app list, click **Connect**, choose your Atlassian site, and approve access.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Project key** | Yes | For example `SUP` |
+    | **Issue type** | Yes | Defaults to `Task`. Use an issue type that exists in your project, such as `Bug` or `Story`. |
+    | **Summary** | Yes | Pre-filled with `{EVENT_NAME} — {ATTENDEE_NAME}` |
+    | **Description** | No | Pre-filled with the attendee, time, and meeting link |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked · **Project:** `SUP`
+
+The issue **SUP-482 "Support Call — Dana Lee"** is created, due on the meeting day, with the call link in the description.
+
+## Cancellations and reschedules
+
+- **Canceled:** no second issue is created. The original issue **stays open**, because each Jira project has its own way of closing issues. Close it yourself if needed.
+- **Rescheduled:** the issue isn't changed.

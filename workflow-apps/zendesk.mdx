@@ -1,0 +1,50 @@
+---
+title: "Zendesk"
+description: "Open a Zendesk ticket for each booking, with the attendee set as the requester."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal creates a Zendesk ticket for each booking, with the **attendee set as the requester**. The ticket includes the attendee, time, and meeting link.
+
+**Action:** Create a ticket
+
+## Use cases
+
+- **Support calls:** a booked "Screen-share support" session opens a ticket, so the conversation is tracked in Zendesk.
+- **Onboarding sessions:** customer success sees every onboarding call in their queue.
+- **Escalations:** let customers book a call with a specialist, with a ticket created for each one.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Zendesk">
+    Find **Zendesk** in the app list, click **Connect**, enter your Zendesk subdomain if asked, and approve access.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Subject** | Yes | Pre-filled with `{EVENT_NAME} — {ATTENDEE_NAME}` |
+    | **Description** | Yes | Pre-filled with the attendee, time, and meeting link |
+    | **Requester email** | No | Pre-filled with `{ATTENDEE_EMAIL}` |
+    | **Requester name** | No | Pre-filled with `{ATTENDEE_NAME}` |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked
+
+The ticket **"Support Call — Dana Lee"** is created with Dana as the requester, and the call time and link are in the description.
+
+## Cancellations and reschedules
+
+- **Canceled:** the same ticket is marked **Solved**, with the private note "This booking was cancelled." No second ticket is opened.
+- **Rescheduled:** a private note with the new meeting time is added to the ticket.

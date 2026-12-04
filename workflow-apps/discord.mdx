@@ -1,0 +1,61 @@
+---
+title: "Discord"
+description: "Post a message to a Discord channel through a bot whenever a meeting is booked or changes."
+mode: "wide"
+---
+
+## What it does
+
+A Discord bot posts a message to a channel you choose. By default it includes the meeting name, the attendee's name and email, the time, and the meeting link.
+
+**Action:** Send a message
+
+## Use cases
+
+- **Community calls:** announce each new 1:1 or office-hours booking in your community's staff channel.
+- **Coaching or tutoring teams:** keep coaches up to date in a private channel.
+- **Starting-soon pings:** use **When the event starts** to post "Session is live" with the meeting link.
+
+## Before you start
+
+- You need the **Manage Server** permission on the Discord server so you can add the bot.
+- You need the **Channel ID**. To get it, turn on Developer Mode in Discord (**User Settings → Advanced → Developer Mode**), then right-click the channel and choose **Copy Channel ID**.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Discord">
+    Find **Discord** in the app list and click **Connect**. Choose your server and authorize the bot.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Channel ID** | Yes | The number you copied, for example `112233445566778899` |
+    | **Message** | Yes | Already filled in with the meeting, attendee, time, and link. Edit it as you like. |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked
+
+```text
+📅 {ATTENDEE_NAME} booked {EVENT_NAME}
+When: {EVENT_TIME}
+Link: {MEETING_LINK}
+```
+
+## Cancellations and reschedules
+
+Messages aren't edited after they're sent. Add separate workflows with the **If the event is canceled** or **If the event is rescheduled** trigger to announce changes.
+
+## Tips
+
+- Make sure the bot can see the channel and has the **Send Messages** permission there.
+- Use the channel ID, not the channel name.

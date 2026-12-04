@@ -1,0 +1,50 @@
+---
+title: "Kit"
+description: "Add people who book with you as active subscribers in Kit (formerly ConvertKit)."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal adds the attendee to Kit as an **active subscriber**, with their email and first name. If the email already exists in Kit, that subscriber is updated.
+
+**Action:** Add a subscriber
+
+## Use cases
+
+- **Creators and coaches:** everyone who books a discovery call joins your email list.
+- **Course sellers:** add people who book an onboarding session, then tag or sequence them in Kit.
+
+<Warning>
+  Subscribers are added as **active**. Make sure you're allowed to email the people who book, for example by adding a consent question to your booking form.
+</Warning>
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Kit">
+    Find **Kit** in the app list, click **Connect**, and approve access.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Email** | Yes | Pre-filled with `{ATTENDEE_EMAIL}`. Only one email address is kept. |
+    | **First name** | No | Pre-filled with `{ATTENDEE_FIRST_NAME}` |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked
+
+Alex books a coaching call, and `alex@example.com` appears in Kit as an active subscriber named "Alex".
+
+## Cancellations and reschedules
+
+No change. Kit has no inactive status this action can set, so a canceled booking leaves the subscriber as they are. Booking again with the same email updates the same subscriber rather than creating a duplicate.

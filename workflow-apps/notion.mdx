@@ -1,0 +1,55 @@
+---
+title: "Notion"
+description: "Create a Notion page for every booking, ready for meeting notes."
+mode: "wide"
+---
+
+## What it does
+
+Lunacal creates a new page under a parent page you choose. The page includes the attendee, time, and meeting link, ready for you to take notes during the call.
+
+**Action:** Create a page
+
+## Use cases
+
+- **Meeting notes:** every client call gets its own notes page before the meeting starts.
+- **Interview notes:** recruiters get a page per candidate interview.
+- **Client log:** keep a running record of all consultations under one "Client Calls" page.
+
+## Before you start
+
+1. Choose (or create) the **parent page** that new pages should go under.
+2. Copy its link (**Share → Copy link**). The page ID is the 32-character code at the end of the link. For example, in `https://www.notion.so/Client-Calls-1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d` it's `1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d`.
+3. **Share the page with the connection.** On the page, open **••• → Connections**, then add the connection you approved when connecting Notion. Without this step, Notion won't let Lunacal create pages there.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the step">
+    In your workflow, choose a trigger, then add the action **Run a connected app action**. ([Full walkthrough](/workflow-apps/overview#how-to-set-it-up))
+  </Step>
+  <Step title="Connect Notion">
+    Find **Notion** in the app list, click **Connect**, and choose which pages to give access to. Include your parent page.
+  </Step>
+  <Step title="Fill in the fields">
+    | Field | Required | What to enter |
+    |---|---|---|
+    | **Parent page ID** | Yes | The ID at the end of the parent page's link |
+    | **Title** | Yes | Pre-filled with `{EVENT_NAME} — {ATTENDEE_NAME}` |
+    | **Page content** | No | Pre-filled with the attendee, time, and meeting link |
+  </Step>
+  <Step title="Save">
+    Save the window and the workflow.
+  </Step>
+</Steps>
+
+## Example
+
+**Trigger:** When an event is booked · **Parent page:** Client Calls
+
+A page called **"Consultation — Maria Gomez"** appears under *Client Calls*, with Maria's email, the meeting time, and the Zoom link.
+
+## Cancellations and reschedules
+
+- **Canceled:** the page is archived. You can restore it from Notion's trash.
+- **Rescheduled:** the page isn't changed.

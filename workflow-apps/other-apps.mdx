@@ -1,0 +1,43 @@
+---
+title: "Other Apps"
+description: "Use any other app in the list, including CRMs, help desks, forms, invoicing, and HR tools, with actions loaded straight from the app."
+mode: "wide"
+---
+
+## Beyond the suggested apps
+
+Besides the [suggested apps](/workflow-apps/overview#supported-apps), the app list in a **Run a connected app action** step includes many more apps. Use the search box (**Search N apps**) to find yours by name or category.
+
+Categories include team chat, communication, phone & SMS, CRM and contacts, customer support, email marketing, project and task management, notes and documents, spreadsheets, forms & surveys, e-signatures, proposals and invoicing, payments, HR and recruiting, event management, and AI meeting assistants.
+
+## How actions work for these apps
+
+Each app's actions come straight from that app, so the list and the fields depend on the app:
+
+- **Only actions that create or update something are listed**, such as "Create contact", "Add row", or "Send message". Actions that only read, search, or delete data are hidden, so a workflow can't remove anything.
+- **Only actions with simple fields are listed** (text, numbers, yes/no, and pick-lists), so you can fill them in with booking details.
+- Each field shows its name and a short description from the app.
+- **Required fields** are marked **\*** and shown first. Click **Show optional fields** to see the rest.
+- Pick-list and yes/no fields are dropdowns. Text fields support the **Variable** button.
+- The action's version is saved with your step, so app updates won't break it.
+
+If an app shows **"This app has no actions a workflow can run"**, it has nothing a workflow can use yet.
+
+## Example ideas
+
+| Goal | Trigger | App action (example) |
+|---|---|---|
+| Log each new lead in a spreadsheet | When an event is booked | Google Sheets: add a row with `{ATTENDEE_NAME}`, `{ATTENDEE_EMAIL}`, `{EVENT_TIME}` |
+| Create a CRM contact | When an event is booked | Your CRM: create a contact with the attendee's name and email |
+| Ping a chat channel before a call | Before the event starts | Your chat app: send a message with `{MEETING_LINK}` |
+| Add a candidate note in your ATS | After the event ends | Create a note with `{ADDITIONAL_NOTES}` |
+| Start invoicing after a paid session | When payment is successful | Create a draft invoice for `{ATTENDEE_EMAIL}` |
+
+App and action availability depends on what each app offers. Look for the action name that fits your goal.
+
+## Good to know
+
+- **Cancellations and reschedules aren't synced** for these apps. Each trigger just runs its action. To react to cancellations, add a workflow with the **If the event is canceled** trigger and pick an update action.
+- **Field values must match what the app expects**, for example a valid ID or a date in the app's format. Read each field's description.
+- **Apps with a dedicated Lunacal integration** (Google Calendar, Outlook, Zoom, HubSpot, Salesforce, Pipedrive, Stripe, PayPal, WhatsApp, and others) aren't in this list. Use [Integrations](/integration) for them.
+- Missing an app? Contact support and tell us which app and action you need.

@@ -104,7 +104,23 @@
         "pages": [
           "ai-call-workflows",
           "sms-and-email-workflows",
-          "sms-pricing"
+          "sms-pricing",
+          {
+            "group": "External Apps",
+            "pages": [
+              "workflow-apps/overview",
+              "workflow-apps/slack",
+              "workflow-apps/discord",
+              "workflow-apps/clickup",
+              "workflow-apps/todoist",
+              "workflow-apps/jira",
+              "workflow-apps/notion",
+              "workflow-apps/mailchimp",
+              "workflow-apps/kit",
+              "workflow-apps/zendesk",
+              "workflow-apps/other-apps"
+            ]
+          }
         ]
       },
       {
