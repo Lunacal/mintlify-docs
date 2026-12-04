@@ -7,12 +7,12 @@ description: "Retrieve open booking slots for an event type."
   Authenticate with `Authorization: Bearer $LUNACAL_API_KEY` and send JSON using POST. [API key setup](/api/authentication).
 </Note>
 
-Returns open slots for an event type between `startTime` and `endTime`. Call this before [Create booking](/api/endpoints/bookings-create). Pass `eventTypeId`, or pass both `eventTypeSlug` and `usernameList`. Sending neither fails validation.
+Returns open slots for an event type between `startTime` and `endTime`. Call this before [Create booking](/api/endpoints/bookings-create). Pass `eventTypeId`, or pass both `eventTypeSlug` and `usernameList`. Sending neither fails validation. For team events and Managed Events, see [Get team availability](/api/endpoints/team-availability).
 
 ## Body
 
 <ParamField body="startTime" type="string" required>
-  Start of the range. ISO 8601 date-time with an offset, for example `2026-11-02T00:00:00+05:30`.
+  Start of the range. ISO 8601 date-time with an offset, for example `2027-01-04T00:00:00+05:30`. Past slots are never returned, so start from today or later.
 </ParamField>
 
 <ParamField body="endTime" type="string" required>
@@ -29,6 +29,10 @@ Returns open slots for an event type between `startTime` and `endTime`. Call thi
 
 <ParamField body="usernameList" type="string[]">
   Host usernames. Must be sent together with `eventTypeSlug`.
+</ParamField>
+
+<ParamField body="isTeamEvent" type="boolean">
+  Set to `true` when `usernameList` holds a team slug instead of a username. Defaults to `false`. Not needed when you send `eventTypeId`. See [Get team availability](/api/endpoints/team-availability).
 </ParamField>
 
 <ParamField body="timeZone" type="string">
@@ -52,8 +56,8 @@ curl -X POST https://app.lunacal.ai/api/availability \
   -H "Authorization: Bearer $LUNACAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "startTime": "2026-11-02T00:00:00+05:30",
-  "endTime": "2026-11-08T23:59:59+05:30",
+  "startTime": "2027-01-04T00:00:00+05:30",
+  "endTime": "2027-01-10T23:59:59+05:30",
   "timeZone": "Asia/Kolkata",
   "eventTypeId": 42
 }'
@@ -63,5 +67,6 @@ curl -X POST https://app.lunacal.ai/api/availability \
 
 ## Related
 
+- [Get team availability](/api/endpoints/team-availability)
 - [Create booking](/api/endpoints/bookings-create)
 - [List event types](/api/endpoints/event-types-list)

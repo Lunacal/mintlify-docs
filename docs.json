@@ -172,7 +172,8 @@
             "group": "Users and availability",
             "pages": [
               "api/endpoints/me",
-              "api/endpoints/get-availability"
+              "api/endpoints/get-availability",
+              "api/endpoints/team-availability"
             ]
           },
           {
