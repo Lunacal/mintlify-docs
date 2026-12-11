@@ -38,7 +38,7 @@ You’ll need to fill in the following details:
 
 | **Coupon Code**                                                       | **Discount Type & Value**                                               | **Expiration Date**                                 | **Usage Limit**                         | [**Minimum Booking Price (Optional)**](https://help.lunacal.ai/event-types/create-special-coupons-for-packages) |
 | :-------------------------------------------------------------------- | :---------------------------------------------------------------------- | :-------------------------------------------------- | :-------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Unique promo code entered by attendees at checkout (e.g. `WELCOME80`) | Percentage-based discount (**e.g. 80%**). **100% discount not allowed** | Date after which the coupon becomes invalid/expired | Number of times the coupon can be used. | Minimum total price required for the coupon to apply. ( Best suited for package-based or multi-slot bookings.)  |
+| Unique promo code entered by attendees at checkout (e.g. `WELCOME80`) | Percentage-based discount (**e.g. 80%**), up to **100%** for a free booking | Date after which the coupon becomes invalid/expired | Number of times the coupon can be used. | Minimum total price required for the coupon to apply. ( Best suited for package-based or multi-slot bookings.)  |
 
 ![](https://lunacalwebsite.blob.core.windows.net/website-assets/HelpDocs/reate3.webp)
 
@@ -82,7 +82,8 @@ This ensures discounts are applied **only when the total booking value meets you
 ## Things to Keep in Mind
 
 - Coupons work only when payments are enabled for the event
-- 100% discount coupons are not supported
+- 100% discount coupons are supported on regular paid events. The attendee books for free and skips the payment step. A fixed-amount coupon equal to the full event price works the same way.
+- 100% discount coupons can't be used on [subscription events](/subscriptions-autopay), because each billing cycle needs a charge to go through
 - Coupons are specific to the event type they are created for
 
 This helps you control pricing while still keeping payments and access secure.
